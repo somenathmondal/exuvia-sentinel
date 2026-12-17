@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Exuvia Sentinel — Interactive 3D Hero & Rain-on-Liquid-Glass UI</title>
+  <meta name="description" content="A field study of obsidian lacquer, procedural rain-on-liquid-glass physics, and volumetric optical laser light in Three.js." />
+  <meta name="theme-color" content="#0d0a0d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- 3D WebGL Sentinel Stage -->
+  <canvas id="scene-3d" aria-label="Interactive 3D Exuvia Sentinel automaton"></canvas>
+
+  <!-- Architectural Hairline Grid & Vignette -->
+  <div class="arch-grid" aria-hidden="true">
+    <div class="grid-v grid-v-1"></div>
+    <div class="grid-v grid-v-2"></div>
+    <div class="grid-v grid-v-3"></div>
+    <div class="grid-h grid-h-1"></div>
+    <div class="grid-h grid-h-2"></div>
+    <span class="crosshair ch-tl"></span>
+    <span class="crosshair ch-tr"></span>
+    <span class="crosshair ch-bl"></span>
+    <span class="crosshair ch-br"></span>
+  </div>
+
+  <!-- Editorial Interactive Overlay -->
+  <div class="ui-shell">
+    <!-- Top Floating Liquid Glass Navigation -->
+    <header class="top-nav">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-name">EXUVIA</span>
+          <span class="brand-meta">ARCHIVE 04 · SENTINEL</span>
+        </div>
+      </div>
+
+      <nav class="nav-controls" aria-label="Scene Controls">
+        <div class="liquid-glass pill-group" data-glass-id="tod-group" role="group" aria-label="Time of Day">
+          <button type="button" class="pill-btn" data-tod="sunrise" aria-pressed="false">Sunrise</button>
+          <button type="button" class="pill-btn" data-tod="afternoon" aria-pressed="false">Afternoon</button>
+          <button type="button" class="pill-btn" data-tod="sunset" aria-pressed="false">Sunset</button>
+          <button type="button" class="pill-btn active" data-tod="night" aria-pressed="true">Night</button>
+        </div>
+
+        <div class="liquid-glass pill-group" data-glass-id="weather-group" role="group" aria-label="Weather">
+          <button type="button" class="pill-btn active" data-weather="rain" aria-pressed="true">Rain</button>
+          <button type="button" class="pill-btn" data-weather="snow" aria-pressed="false">Snow</button>
+          <button type="button" class="pill-btn" data-weather="autumn" aria-pressed="false">Autumn</button>
+          <button type="button" class="pill-btn" data-weather="clear" aria-pressed="false">Clear</button>
+        </div>
+      </nav>
+
+      <div class="action-cluster">
+        <button type="button" id="btn-view" class="liquid-glass action-pill" data-glass-id="view-btn" title="Toggle Portrait / Full Figure (F)">
+          <span id="view-label">Full Figure</span>
+          <span id="view-arrow" class="pill-arrow" aria-hidden="true">↗</span>
+        </button>
+
+        <button type="button" id="btn-scan" class="liquid-glass action-pill scan-pill" data-glass-id="scan-btn" title="Trigger Optical Laser Scan (S)">
+          <span class="scan-dot" aria-hidden="true"></span>
+          <span>Scan</span>
+          <kbd>S</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- Editorial Title & Field Notes -->
+    <main class="hero-stage">
+      <section class="hero-editorial" aria-label="Exuvia Sentinel Field Study">
+        <div class="editorial-kicker">
+          <span class="kicker-rule" aria-hidden="true"></span>
+          <span>FIELD STUDY · SPECIMEN RONIN-IX</span>
+        </div>
+        <h1 class="editorial-title">
+          EXUVIA<br />
+          <em>SENTINEL</em>
+        </h1>
+        <p class="editorial-subtitle">
+          “A field study of lacquer, rain, and optical light.”
+        </p>
+
+        <div class="telemetry-strip" aria-live="polite">
+          <div class="telemetry-cell">
+            <span class="t-label">FINISH</span>
+            <span id="tel-specimen" class="t-value">01 ASH VEIL</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="t-label">LIGHT</span>
+            <span id="tel-tod" class="t-value">NIGHT</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="t-label">OPTIC</span>
+            <span id="tel-optic" class="t-value t-accent">TRACKING</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Specimen Selector Rail (Illuminated by Optical Laser Scan) -->
+      <section class="specimen-rail" aria-label="Lacquer Specimens">
+        <button type="button" class="liquid-glass specimen-card active" data-specimen="0" data-glass-id="card-0" aria-pressed="true">
+          <div class="card-top">
+            <span class="card-index">01</span>
+            <span class="card-status">ACTIVE</span>
+            <span class="swatch swatch-ash" aria-hidden="true"></span>
+          </div>
+          <div class="card-title">Ash Veil</div>
+          <div class="card-desc">Obsidian · Champagne Gold</div>
+          <div class="card-scan-bar" aria-hidden="true"><span class="card-scan-fill"></span></div>
+        </button>
+
+        <button type="button" class="liquid-glass specimen-card" data-specimen="1" data-glass-id="card-1" aria-pressed="false">
+          <div class="card-top">
+            <span class="card-index">02</span>
+            <span class="card-status">STANDBY</span>
+            <span class="swatch swatch-argent" aria-hidden="true"></span>
+          </div>
+          <div class="card-title">Argent Moult</div>
+          <div class="card-desc">Mercury · Brushed Platinum</div>
+          <div class="card-scan-bar" aria-hidden="true"><span class="card-scan-fill"></span></div>
+        </button>
+
+        <button type="button" class="liquid-glass specimen-card" data-specimen="2" data-glass-id="card-2" aria-pressed="false">
+          <div class="card-top">
+            <span class="card-index">03</span>
+            <span class="card-status">STANDBY</span>
+            <span class="swatch swatch-cinder" aria-hidden="true"></span>
+          </div>
+          <div class="card-title">Cinder Bloom</div>
+          <div class="card-desc">Carmine · Molten Copper</div>
+          <div class="card-scan-bar" aria-hidden="true"><span class="card-scan-fill"></span></div>
+        </button>
+      </section>
+    </main>
+
+    <!-- Subtle Bottom-Right Key Hints (Desktop Only) -->
+    <div class="key-hints" aria-hidden="true">
+      <span><kbd>F</kbd> Frame</span>
+      <span><kbd>S</kbd> Optical Scan</span>
+      <span><kbd>1</kbd>–<kbd>3</kbd> Lacquer</span>
+    </div>
+  </div>
+
+  <!-- Fixed 2D Synchronized Weather + Rain-on-Liquid-Glass Droplet Physics Canvas -->
+  <canvas id="glass-weather" aria-hidden="true"></canvas>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
