@@ -137,19 +137,28 @@
           </button>
         </section>
 
-        <!-- Bottom-Left About Developer Liquid Glass Pill -->
-        <a
-          href="https://somenath-portfolio-3d.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="liquid-glass dev-badge"
-          data-glass-id="dev-badge"
-          aria-label="About Developer — Somenath Mondal Portfolio"
-        >
-          <img src="/somenath-avatar.webp" alt="Somenath Mondal" class="dev-avatar" width="26" height="26" />
-          <span class="dev-label">About Developer</span>
-          <span class="dev-arrow" aria-hidden="true">↗</span>
-        </a>
+        <!-- Bottom-Left About Dev Liquid Glass Pill + Hover Menu -->
+        <div class="dev-menu-wrap" id="dev-menu-wrap">
+          <nav class="dev-menu" aria-label="Developer Links">
+            <a href="https://somenath-portfolio-3d.vercel.app/" target="_blank" rel="noopener noreferrer" class="dev-menu-item">
+              <span>Portfolio</span><span class="dev-menu-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/somenath-mondal-xr-tech/" target="_blank" rel="noopener noreferrer" class="dev-menu-item">
+              <span>LinkedIn</span><span class="dev-menu-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://iit-podcast-with-somenath.vercel.app/" target="_blank" rel="noopener noreferrer" class="dev-menu-item">
+              <span>Podcast</span><span class="dev-menu-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/somenathmondal" target="_blank" rel="noopener noreferrer" class="dev-menu-item">
+              <span>GitHub</span><span class="dev-menu-arrow" aria-hidden="true">↗</span>
+            </a>
+          </nav>
+          <button type="button" class="liquid-glass dev-badge" id="dev-badge-btn" data-glass-id="dev-badge" aria-haspopup="true" aria-expanded="false">
+            <img src="/somenath-avatar.webp" alt="Somenath Mondal" class="dev-avatar" width="26" height="26" />
+            <span class="dev-label">About Dev</span>
+            <span class="dev-arrow" aria-hidden="true">▴</span>
+          </button>
+        </div>
       </div>
     </main>
 

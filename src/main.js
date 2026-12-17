@@ -346,4 +346,21 @@ function animate(now) {
   exuviaState.tris = renderer.info.render.triangles;
 }
 
+// About Dev menu tap toggle (supports mobile/touch alongside desktop hover)
+const devMenuWrap = document.getElementById('dev-menu-wrap');
+const devBadgeBtn = document.getElementById('dev-badge-btn');
+if (devMenuWrap && devBadgeBtn) {
+  devBadgeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = devMenuWrap.classList.toggle('open');
+    devBadgeBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  document.addEventListener('click', (e) => {
+    if (!devMenuWrap.contains(e.target)) {
+      devMenuWrap.classList.remove('open');
+      devBadgeBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
 requestAnimationFrame(animate);
