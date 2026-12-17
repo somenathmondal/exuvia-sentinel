@@ -100,41 +100,57 @@
         </div>
       </section>
 
-      <!-- Bottom Specimen Selector Rail (Illuminated by Optical Laser Scan) -->
-      <section class="specimen-rail" aria-label="Lacquer Specimens">
-        <button type="button" class="liquid-glass specimen-card active" data-specimen="0" data-glass-id="card-0" aria-pressed="true">
-          <div class="card-top">
-            <span class="card-index">01</span>
-            <span class="card-status">ACTIVE</span>
-            <span class="swatch swatch-ash" aria-hidden="true"></span>
-          </div>
-          <div class="card-title">Ash Veil</div>
-          <div class="card-desc">Obsidian · Champagne Gold</div>
-          <div class="card-scan-bar" aria-hidden="true"><span class="card-scan-fill"></span></div>
-        </button>
+      <div class="bottom-stack">
+        <!-- Bottom Specimen Selector Rail (Illuminated by Optical Laser Scan) -->
+        <section class="specimen-rail" aria-label="Lacquer Specimens">
+          <button type="button" class="liquid-glass specimen-card active" data-specimen="0" data-glass-id="card-0" aria-pressed="true">
+            <div class="card-top">
+              <span class="card-index">01</span>
+              <span class="card-status">ACTIVE</span>
+              <span class="swatch swatch-ash" aria-hidden="true"></span>
+            </div>
+            <div class="card-title">Ash Veil</div>
+            <div class="card-desc">Obsidian · Champagne Gold</div>
+            <div class="card-scan-bar" aria-hidden="true"><span class="card-scan-fill"></span></div>
+          </button>
 
-        <button type="button" class="liquid-glass specimen-card" data-specimen="1" data-glass-id="card-1" aria-pressed="false">
-          <div class="card-top">
-            <span class="card-index">02</span>
-            <span class="card-status">STANDBY</span>
-            <span class="swatch swatch-argent" aria-hidden="true"></span>
-          </div>
-          <div class="card-title">Argent Moult</div>
-          <div class="card-desc">Mercury · Brushed Platinum</div>
-          <div class="card-scan-bar" aria-hidden="true"><span class="card-scan-fill"></span></div>
-        </button>
+          <button type="button" class="liquid-glass specimen-card" data-specimen="1" data-glass-id="card-1" aria-pressed="false">
+            <div class="card-top">
+              <span class="card-index">02</span>
+              <span class="card-status">STANDBY</span>
+              <span class="swatch swatch-argent" aria-hidden="true"></span>
+            </div>
+            <div class="card-title">Argent Moult</div>
+            <div class="card-desc">Mercury · Brushed Platinum</div>
+            <div class="card-scan-bar" aria-hidden="true"><span class="card-scan-fill"></span></div>
+          </button>
 
-        <button type="button" class="liquid-glass specimen-card" data-specimen="2" data-glass-id="card-2" aria-pressed="false">
-          <div class="card-top">
-            <span class="card-index">03</span>
-            <span class="card-status">STANDBY</span>
-            <span class="swatch swatch-cinder" aria-hidden="true"></span>
-          </div>
-          <div class="card-title">Cinder Bloom</div>
-          <div class="card-desc">Carmine · Molten Copper</div>
-          <div class="card-scan-bar" aria-hidden="true"><span class="card-scan-fill"></span></div>
-        </button>
-      </section>
+          <button type="button" class="liquid-glass specimen-card" data-specimen="2" data-glass-id="card-2" aria-pressed="false">
+            <div class="card-top">
+              <span class="card-index">03</span>
+              <span class="card-status">STANDBY</span>
+              <span class="swatch swatch-cinder" aria-hidden="true"></span>
+            </div>
+            <div class="card-title">Cinder Bloom</div>
+            <div class="card-desc">Carmine · Molten Copper</div>
+            <div class="card-scan-bar" aria-hidden="true"><span class="card-scan-fill"></span></div>
+          </button>
+        </section>
+
+        <!-- Bottom-Left About Developer Liquid Glass Pill -->
+        <a
+          href="https://somenath-portfolio-3d.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="liquid-glass dev-badge"
+          data-glass-id="dev-badge"
+          aria-label="About Developer — Somenath Mondal Portfolio"
+        >
+          <img src="/somenath-avatar.webp" alt="Somenath Mondal" class="dev-avatar" width="26" height="26" />
+          <span class="dev-label">About Developer</span>
+          <span class="dev-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </main>
 
     <!-- Subtle Bottom-Right Key Hints (Desktop Only) -->

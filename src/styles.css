@@ -452,6 +452,14 @@ body {
   color: var(--accent-vermilion);
 }
 
+/* Bottom Stack (Specimens + About Developer Pill) */
+.bottom-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
 /* Specimen Cards Rail */
 .specimen-rail {
   display: grid;
@@ -596,6 +604,47 @@ body {
   width: 100%;
   background: linear-gradient(90deg, rgba(250, 79, 67, 0.4), #fa4f43 65%, #ffdad2 100%);
   box-shadow: 0 0 12px var(--accent-vermilion);
+}
+
+/* Bottom-Left About Developer Liquid Glass Pill */
+.dev-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 5px 13px 5px 5px;
+  border-radius: 999px;
+  color: var(--ink-cream);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: auto;
+  transition: border-color 180ms ease, transform 160ms ease, box-shadow 180ms ease;
+}
+
+.dev-badge:hover {
+  border-color: rgba(255, 248, 237, 0.45);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.dev-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 248, 237, 0.48);
+  display: block;
+  flex-shrink: 0;
+}
+
+.dev-arrow {
+  color: var(--accent-vermilion);
+  font-size: 0.78rem;
+  line-height: 1;
 }
 
 /* Key Hints */
@@ -784,6 +833,18 @@ body {
 
   .card-scan-bar {
     margin-top: 4px;
+  }
+
+  .dev-badge {
+    margin-top: 8px;
+    padding: 4px 10px 4px 4px;
+    gap: 7px;
+    font-size: 0.6rem;
+  }
+
+  .dev-avatar {
+    width: 22px;
+    height: 22px;
   }
 }
 
