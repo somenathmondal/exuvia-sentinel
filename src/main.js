@@ -346,20 +346,29 @@ function animate(now) {
   exuviaState.tris = renderer.info.render.triangles;
 }
 
-// About Dev menu tap toggle (supports mobile/touch alongside desktop hover)
+// About Dev menu tap toggle (clean toggle on touch, zero sticky focus/hover!)
 const devMenuWrap = document.getElementById('dev-menu-wrap');
 const devBadgeBtn = document.getElementById('dev-badge-btn');
 if (devMenuWrap && devBadgeBtn) {
+  const closeDevMenu = () => {
+    devMenuWrap.classList.remove('open');
+    devBadgeBtn.setAttribute('aria-expanded', 'false');
+    devBadgeBtn.blur();
+  };
   devBadgeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
     e.stopPropagation();
     const isOpen = devMenuWrap.classList.toggle('open');
     devBadgeBtn.setAttribute('aria-expanded', String(isOpen));
+    if (!isOpen) devBadgeBtn.blur();
   });
-  document.addEventListener('click', (e) => {
-    if (!devMenuWrap.contains(e.target)) {
-      devMenuWrap.classList.remove('open');
-      devBadgeBtn.setAttribute('aria-expanded', 'false');
+  document.addEventListener('pointerdown', (e) => {
+    if (devMenuWrap.classList.contains('open') && !devMenuWrap.contains(e.target)) {
+      closeDevMenu();
     }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && devMenuWrap.classList.contains('open')) closeDevMenu();
   });
 }
 
